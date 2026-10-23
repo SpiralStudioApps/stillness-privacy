@@ -1,198 +1,285 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stillness — Privacy Policy</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | Stillness</title>
+<meta name="description" content="Stillness has no accounts, no ads, no analytics and no servers. What the app keeps on your phone, why it asks for each permission, and how Google Play fits in.">
+<link rel="canonical" href="https://spiralstudioapps.github.io/stillness-privacy/">
+<link rel="icon" type="image/png" href="/stillness/img/favicon.png">
+<meta property="og:title" content="Stillness: Privacy Policy">
+<meta property="og:description" content="No accounts, no ads, no analytics, no servers. Everything you set up stays on your phone.">
+<meta property="og:image" content="https://spiralstudioapps.github.io/stillness/img/og.jpg">
+<meta name="theme-color" content="#070b11">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b11; --card:rgba(255,255,255,.035); --line:rgba(233,240,242,.09);
+  --text:#e9f0f2; --body:rgba(233,240,242,.74); --muted:rgba(233,240,242,.55); --faint:rgba(233,240,242,.3);
+  --accent:#b7d7ea; --accent-light:#dcedf8; --cta:#e2d0a0; --cta-light:#f2e6c4;
+  --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+  --sans:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:3px}
+html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:90px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+/* the main site's grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+::selection{background:var(--accent);color:#06090e}
 
-        body {
-            background-color: #0B1120;
-            color: #C8D6E0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
-            line-height: 1.7;
-            padding: 40px 24px 80px;
-            max-width: 720px;
-            margin: 0 auto;
-        }
+/* a quiet night sky at the top: moonlight, a few stars */
+.sky{position:absolute;inset:0 0 auto 0;height:620px;pointer-events:none;overflow:hidden;
+  background:radial-gradient(60% 70% at 72% -8%,rgba(183,215,234,.13),transparent 70%),radial-gradient(40% 50% at 12% 0%,rgba(226,208,160,.06),transparent 70%)}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--bg))}
+.sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#e8ecf8;opacity:.5}
 
-        h1 {
-            color: #E8F0F4;
-            font-weight: 300;
-            font-size: 2rem;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
-        }
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(7,11,17,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .4s}
+nav.solid{border-bottom-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:21px;text-decoration:none}
+.brand img{width:28px;height:28px;border-radius:8px}
+nav .links{display:flex;align-items:center;gap:26px;font-size:14px}
+nav .links a{text-decoration:none;color:var(--muted);transition:color .3s}
+nav .links a:hover{color:var(--text)}
+nav .pill{color:#14110A!important;background:var(--cta);border:1px solid var(--cta);border-radius:999px;padding:8px 16px;font-weight:500;transition:background .3s,border-color .3s,box-shadow .3s}
+nav .pill:hover,nav .pill:focus-visible{background:var(--cta-light);border-color:var(--cta-light);box-shadow:0 0 22px color-mix(in srgb,var(--cta) 40%,transparent)}
 
-        .subtitle {
-            color: #4E9DB0;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 32px;
-        }
+.wrap{position:relative;max-width:1080px;margin:0 auto;padding:0 28px}
+header{padding:78px 0 40px}
+.eyebrow{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,84px);line-height:1;letter-spacing:-.02em;margin:22px 0 22px}
+h1 em{color:var(--accent-light)}
+.lead{color:rgba(233,240,242,.72);font-size:clamp(17px,1.4vw,20px);max-width:34em}
+.meta{margin-top:22px;color:var(--faint);font-size:14px}
 
-        .lead {
-            color: #6DC0D5;
-            font-size: 1.1rem;
-            font-weight: 400;
-            margin-bottom: 48px;
-            padding: 20px 24px;
-            border-left: 3px solid #4E9DB0;
-            background: rgba(78, 157, 176, 0.06);
-            border-radius: 0 8px 8px 0;
-        }
+/* at a glance */
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:34px 0 70px}
+.glance div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px}
+.glance b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;color:var(--text);margin-bottom:6px}
+.glance span{color:var(--muted);font-size:14.5px;line-height:1.55;display:block}
 
-        h2 {
-            color: #E8F0F4;
-            font-weight: 400;
-            font-size: 1.25rem;
-            margin-top: 40px;
-            margin-bottom: 12px;
-            letter-spacing: 0.3px;
-        }
+/* body: a contents rail beside the text */
+.doc{display:grid;grid-template-columns:210px minmax(0,1fr);gap:64px;padding-bottom:40px}
+.toc{position:sticky;top:96px;align-self:start;font-size:14px}
+.toc p{margin-bottom:12px}
+.toc a{display:block;text-decoration:none;color:var(--muted);padding:5px 0 5px 14px;border-left:1px solid var(--line);transition:color .3s,border-color .3s}
+.toc a:hover,.toc a.on{color:var(--text);border-left-color:var(--accent)}
+article{max-width:700px}
+section{padding-bottom:22px}
+section + section{border-top:1px solid var(--line);padding-top:44px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.15;letter-spacing:-.01em;margin-bottom:16px}
+h3{font-family:var(--sans);font-size:16px;font-weight:600;color:var(--text);margin:0 0 4px}
+p,ul{color:var(--body);margin-bottom:16px}
+ul{padding-left:0;list-style:none}
+ul li{position:relative;padding-left:22px;margin-bottom:8px}
+ul li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.7}
+strong{color:var(--text);font-weight:600}
+article a{color:var(--accent-light);text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent);text-underline-offset:3px}
+article a:hover{text-decoration-color:var(--accent)}
+.note{background:var(--card);border:1px solid var(--line);border-left:2px solid var(--cta);border-radius:4px 16px 16px 4px;padding:16px 20px;margin:4px 0 20px;color:var(--body);font-size:16px}
+.note p:last-child{margin-bottom:0}
 
-        p {
-            margin-bottom: 16px;
-            color: #9BAAB4;
-        }
+.perms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 20px}
+.perm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.perm p{margin:0;font-size:15px;line-height:1.6}
+.perm .tag{display:inline-block;margin-left:6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;vertical-align:2px}
+.perm.wide{grid-column:1/-1}
 
-        strong {
-            color: #6DC0D5;
-            font-weight: 500;
-        }
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:14px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
-        a {
-            color: #6DC0D5;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(109, 192, 213, 0.3);
-            transition: border-color 0.2s;
-        }
-
-        a:hover {
-            border-bottom-color: #6DC0D5;
-        }
-
-        .permission {
-            margin-bottom: 20px;
-            padding: 16px 20px;
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 10px;
-            border: 1px solid rgba(78, 157, 176, 0.1);
-        }
-
-        .permission strong {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 0.95rem;
-        }
-
-        .permission p {
-            margin-bottom: 0;
-            font-size: 0.93rem;
-        }
-
-        .divider {
-            border: none;
-            border-top: 1px solid rgba(78, 157, 176, 0.12);
-            margin: 48px 0;
-        }
-
-        .footer {
-            text-align: center;
-            color: #4E6070;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            margin-top: 60px;
-        }
-    </style>
+@media (max-width:860px){
+  .doc{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+}
+@media (max-width:640px){
+  nav{padding:14px 16px}
+  nav .links{gap:16px}
+  nav .links .hide-sm{display:none}
+  .wrap{padding:0 16px}
+  header{padding:52px 0 26px}
+  .glance{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:54px}
+  .glance div{padding:16px}
+  .glance b{font-size:18px}
+  .glance span{font-size:13.5px}
+  .perms{grid-template-columns:1fr}
+  body{font-size:16.5px}
+}
+@media (max-width:380px){.glance{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
+<div class="sky" aria-hidden="true">
+  <i style="left:8%;top:90px"></i><i style="left:22%;top:40px;opacity:.35"></i><i style="left:38%;top:150px;opacity:.3"></i><i style="left:57%;top:60px"></i><i style="left:66%;top:200px;opacity:.3"></i><i style="left:81%;top:120px;opacity:.6"></i><i style="left:93%;top:46px;opacity:.4"></i><i style="left:48%;top:250px;opacity:.25"></i>
+</div>
 
-    <h1>Stillness — Privacy Policy</h1>
-    <p class="subtitle">Last updated: May 2026</p>
+<nav id="nav">
+  <a class="brand" href="/stillness/"><img src="/stillness/img/icon-192.png" alt="">Stillness</a>
+  <div class="links">
+    <a class="hide-sm" href="/stillness/guides/">Guides</a>
+    <a class="pill" href="https://play.google.com/store/apps/details?id=com.spiralstudio.stillness">Get the app</a>
+  </div>
+</nav>
 
-    <p class="lead">Your privacy is simple: Stillness does not collect, store, or share any of your data. Period.</p>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Privacy policy · Stillness for Android</div>
+    <h1>Your phone stays <em>yours</em>.</h1>
+    <p class="lead">Stillness has no accounts, no ads, no analytics and no servers. What you set up stays on your phone, and the app never sends it anywhere. This page explains exactly what it keeps, why it asks for each permission, and where Google Play comes in.</p>
+    <p class="meta">Last updated October 24, 2026 · Applies to Stillness 1.6 and later</p>
+  </header>
 
-    <h2>No Data Collection</h2>
-    <p>Stillness does not collect any personal information. No names, no emails, no usage analytics, no tracking, no advertising identifiers. Nothing leaves your device.</p>
+  <div class="glance" role="list">
+    <div role="listitem"><b>No account</b><span>Nothing to sign up for. We never know who you are.</span></div>
+    <div role="listitem"><b>No tracking</b><span>No ads, analytics, crash reporting or advertising IDs.</span></div>
+    <div role="listitem"><b>No servers</b><span>Spiral Studio runs no servers, so there is nothing to send your data to.</span></div>
+    <div role="listitem"><b>On your phone</b><span>Your lists, schedules and history live in the app's private storage.</span></div>
+    <div role="listitem"><b>Google Play pays</b><span>Purchases go through Google Play. We never see your card.</span></div>
+  </div>
 
-    <h2>All Data Stays On Your Device</h2>
-    <p>Your session history, scheduled locks, named seasons, blocked-app list, settings, and emergency contacts are stored locally on your phone. This data is never transmitted to any server. If you uninstall Stillness, all data is permanently deleted.</p>
+  <div class="doc">
+    <aside class="toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <a href="#stored">What stays on your phone</a>
+      <a href="#collect">What we collect</a>
+      <a href="#google">Google Play</a>
+      <a href="#backup">Android backup</a>
+      <a href="#permissions">Permissions</a>
+      <a href="#delete">Deleting your data</a>
+      <a href="#children">Children</a>
+      <a href="#changes">Changes and contact</a>
+    </aside>
 
-    <hr class="divider">
+    <article>
+      <section id="stored">
+        <h2>What stays on your phone</h2>
+        <p>To do its job, Stillness keeps the following in its own private storage on your phone. Other apps can't read it.</p>
+        <ul>
+          <li><strong>Apps you block and daily limits:</strong> each app's name and package name, and the limit you set.</li>
+          <li><strong>Schedules:</strong> their names, times, days and lock mode.</li>
+          <li><strong>Seasons:</strong> their names, start dates and lengths.</li>
+          <li><strong>Session history:</strong> the date, length and mode of each session you finish.</li>
+          <li><strong>Emergency contacts:</strong> the names and phone numbers you add.</li>
+          <li><strong>Settings:</strong> your theme and preferences, whether you have Premium, and the details of a session that's running, so it carries on after a restart.</li>
+        </ul>
+        <p>Emergency contacts and the running session are also kept in Android's device-protected storage, so the lock screen and its Emergency button still work straight after a reboot, before you unlock your phone.</p>
+      </section>
 
-    <h2>Why We Need Permissions</h2>
-    <p>Stillness requests permissions that may sound alarming. Here is exactly what each one does and why:</p>
+      <section id="collect">
+        <h2>What we collect</h2>
+        <p><strong>Nothing.</strong> Stillness doesn't make network requests of its own. It has no analytics, no crash reporting, no advertising and no third-party tracking code, and it has no account to sign in to. Spiral Studio never receives your blocked apps, your usage, your history or your contacts.</p>
+        <p>If you email us, we receive your email address and whatever you write, and use them only to reply.</p>
+      </section>
 
-    <div class="permission">
-        <strong>Device Administrator</strong>
-        <p>This permission exists solely to prevent the app from being bypassed or uninstalled during an active lock session. It does not give Stillness access to your data, accounts, or any other phone functionality. It is only active during lock sessions.</p>
-    </div>
+      <section id="google">
+        <h2>Google Play</h2>
+        <p>Stillness is distributed through Google Play and uses two Google Play services. Both run through the Play Store app on your phone, under Google's own privacy policy.</p>
+        <h3>Purchases (Google Play Billing)</h3>
+        <p>When you buy Premium, Google Play handles the payment. Stillness only asks Google Play which plan you own, so it can unlock Premium, and remembers the answer on your phone. We never see your card or payment details. Google gives us limited order information in the Play Console, such as the product, price, country and an order number, which we use only for refunds and our accounts.</p>
+        <h3>Ratings (in-app review)</h3>
+        <p>After a few completed sessions, Stillness may show Google Play's rating prompt, at most once. Your rating is posted to Google Play under your Google account, just as if you'd rated from the store. Stillness never learns whether you rated it or what you wrote.</p>
+        <h3>Store statistics</h3>
+        <p>Like every developer, we see anonymous, aggregated figures from Google Play, such as installs, uninstalls and crash rates. Crash data comes from people who have chosen to share diagnostics with Google. None of it identifies you.</p>
+        <p>Google's privacy policy is at <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+      </section>
 
-    <div class="permission">
-        <strong>Accessibility Service</strong>
-        <p>This permission is used for two purposes only: to bring back the lock screen if you try to leave during a Full Lock session, and to detect which app is in the foreground during a Selective Lock session so blocked apps can be enforced. Stillness does not read, record, or transmit any screen content, keystrokes, or personal information through this service.</p>
-    </div>
+      <section id="backup">
+        <h2>Android backup</h2>
+        <p>If Android backup is on for your Google account, Android may include Stillness's lists, schedules, seasons, session history and emergency contacts in that backup. Android uses the same data when you move to a new phone, so you don't have to set everything up again. Your settings and any running session are left out.</p>
+        <p>Google stores and encrypts the backup in your Google account, and on Android 9 and later it's protected with your screen lock. Stillness can't read it. You can turn backup off in your phone's Settings, under Google › Backup.</p>
+      </section>
 
-    <div class="permission">
-        <strong>Phone Calls</strong>
-        <p>Used so you can place emergency calls to your saved contacts directly from the lock screen, and so Stillness can let an incoming call through without breaking your session. Stillness does not read your call history, your system contact list, or any call content. The contacts shown on the lock screen are only the ones you add inside the app.</p>
-    </div>
+      <section id="permissions">
+        <h2>Permissions, one by one</h2>
+        <p>An app that locks your phone has to ask for some powerful permissions. Here is what each one is for, and what Stillness never does with it.</p>
+        <div class="perms">
+          <div class="perm wide">
+            <h3>Accessibility service</h3>
+            <p>This is how Stillness enforces a session. It notices which app is in front so it can bring the lock screen back during Full Lock, cover a blocked app in Selective Lock, and step in when an app reaches its daily limit. It also notices when a call or an alarm is on screen, so they can come through. It looks only at which app and what kind of window is showing. It <strong>never reads the text, images or anything you type</strong>, and it doesn't record or send anything.</p>
+          </div>
+          <div class="perm">
+            <h3>Device administrator</h3>
+            <p>Used for one thing: an app that's an active device administrator can't be uninstalled, so a session can't be ended by deleting Stillness. It asks for no admin powers, so it can't lock, wipe or change your phone. Outside a session you can switch it off in Settings at any time, and then uninstall normally.</p>
+          </div>
+          <div class="perm">
+            <h3>Phone</h3>
+            <p>Lets you call your emergency contacts from the lock screen, notice when a call is ringing or in progress so it gets through, and end a call from the lock screen. Stillness doesn't read your call log or listen to calls.</p>
+          </div>
+          <div class="perm">
+            <h3>Contacts <span class="tag">no permission</span></h3>
+            <p>Stillness has no access to your contacts. When you add an emergency contact, Android's own picker shares just the one contact you choose.</p>
+          </div>
+          <div class="perm">
+            <h3>Installed apps</h3>
+            <p>Shows you the apps on your phone, so you can choose which to block or limit. The list stays on your phone.</p>
+          </div>
+          <div class="perm">
+            <h3>Usage access <span class="tag">your choice</span></h3>
+            <p>Lets Android tell Stillness how long you've spent in each app today. Daily limits need it to count your minutes, and app selection uses it to suggest the apps you use most. Everything is worked out on your phone and nothing is kept beyond what's needed.</p>
+          </div>
+          <div class="perm">
+            <h3>Alarms and reminders</h3>
+            <p>Starts your scheduled locks exactly on time, rather than minutes late.</p>
+          </div>
+          <div class="perm">
+            <h3>Notifications</h3>
+            <p>Shows a running session's timer and tells you when it ends. Never marketing, never promotions.</p>
+          </div>
+          <div class="perm">
+            <h3>Run at startup</h3>
+            <p>When your phone restarts, Stillness sets your schedules again (Android forgets them on reboot) and restores a session that's still meant to be running, so a reboot can't end it early. That's all it does at startup.</p>
+          </div>
+          <div class="perm">
+            <h3>Foreground service and vibration</h3>
+            <p>Keeps the session timer running while the screen is off, and allows a short, gentle vibration as feedback on the lock screen.</p>
+          </div>
+        </div>
+      </section>
 
-    <div class="permission">
-        <strong>Exact Alarms</strong>
-        <p>Used to fire your scheduled lock sessions on time. Without this permission, Android may delay scheduled locks by several minutes or batch them with other system events.</p>
-    </div>
+      <section id="delete">
+        <h2>Deleting your data</h2>
+        <p>You can delete any schedule, season, contact, limit or blocked app inside Stillness at any time. Clearing the app's storage, or uninstalling it, removes everything from your phone. During a session that's deliberately blocked, so do it once the session ends. A copy in your Android backup can be deleted from your Google account's backup settings.</p>
+        <p>Since we hold none of your data, there's nothing on our side to request or delete. If you'd like us to remove an email conversation, just ask.</p>
+      </section>
 
-    <div class="permission">
-        <strong>Notifications</strong>
-        <p>Used only to display your active session timer and alert you when a session completes. No marketing notifications, no promotional messages, ever.</p>
-    </div>
+      <section id="children">
+        <h2>Children</h2>
+        <p>Stillness isn't directed at children under 13, and it doesn't collect personal information from anyone, of any age.</p>
+      </section>
 
-    <div class="permission">
-        <strong>Run at Startup</strong>
-        <p>Used to restore an active lock session after your phone reboots, so a forced restart cannot be used to bypass a session that is still meant to be running. Stillness does not run, collect data, or perform any work at startup outside of an active session.</p>
-    </div>
+      <section id="changes">
+        <h2>Changes and contact</h2>
+        <p>If this policy changes, the new version will appear on this page with a new date. If a change affects what happens to your data, we'll also say so in the app's update notes.</p>
+        <div class="note"><p>Questions about privacy? Write to Spiral Studio at <a href="mailto:spiralstudio.apps@gmail.com">spiralstudio.apps@gmail.com</a>. A person reads every email.</p></div>
+      </section>
+    </article>
+  </div>
+</main>
 
-    <div class="permission">
-        <strong>Installed App List</strong>
-        <p>Used only to show you the list of apps you can block in Selective Lock. The list of installed apps never leaves your device and is never transmitted anywhere.</p>
-    </div>
+<footer>
+  <div class="wrap">
+    <span>Made with care by Spiral Studio</span>
+    <span><a href="/stillness/">Stillness</a> &nbsp;·&nbsp; <a href="/stillness/guides/">Guides</a> &nbsp;·&nbsp; <a href="https://spiralstudioapps.github.io/stillness-terms/">Terms</a> &nbsp;·&nbsp; <a href="mailto:spiralstudio.apps@gmail.com">spiralstudio.apps@gmail.com</a></span>
+  </div>
+</footer>
 
-    <div class="permission">
-        <strong>Usage Access (optional)</strong>
-        <p>Only used if you grant it, and only to surface the apps you spend the most time in as suggestions when you set up Selective Lock — so the apps most worth blocking are easy to find. Stillness does not transmit any of this data and does not record what you do inside other apps.</p>
-    </div>
-
-    <hr class="divider">
-
-    <h2>No Ads</h2>
-    <p>Stillness does not display advertisements and never will.</p>
-
-    <h2>No Third-Party Services</h2>
-    <p>Stillness does not integrate with any analytics platforms, crash reporting services, advertising networks, or third-party SDKs that collect data. The only Google service used is the in-app review prompt provided by Google Play, which is shown by the system after you have completed several sessions and does not transmit any of your Stillness data.</p>
-
-    <h2>No Internet Required</h2>
-    <p>Stillness works entirely offline. The app does not require or use an internet connection.</p>
-
-    <h2>Children's Privacy</h2>
-    <p>Stillness does not knowingly collect any information from anyone, including children under 13.</p>
-
-    <hr class="divider">
-
-    <h2>Changes to This Policy</h2>
-    <p>If this policy ever changes, the updated version will be available at this same URL. Significant changes will be communicated through an app update.</p>
-
-    <h2>Contact</h2>
-    <p>If you have any questions about this privacy policy, contact us at <a href="mailto:spiralstudio.apps@gmail.com">spiralstudio.apps@gmail.com</a></p>
-
-    <p class="footer">Made by Spiral Studio</p>
-
+<script>
+// solid nav edge once scrolled; contents rail follows the section in view
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 8), { passive: true });
+const links = [...document.querySelectorAll('.toc a')];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-35% 0px -60% 0px' });
+document.querySelectorAll('article section').forEach(s => spy.observe(s));
+</script>
 </body>
 </html>

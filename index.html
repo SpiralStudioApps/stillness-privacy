@@ -48,8 +48,6 @@ nav.solid{border-bottom-color:var(--line)}
 nav .links{display:flex;align-items:center;gap:26px;font-size:14px}
 nav .links a{text-decoration:none;color:var(--muted);transition:color .3s}
 nav .links a:hover{color:var(--text)}
-nav .pill{color:#14110A!important;background:var(--cta);border:1px solid var(--cta);border-radius:999px;padding:8px 16px;font-weight:500;transition:background .3s,border-color .3s,box-shadow .3s}
-nav .pill:hover,nav .pill:focus-visible{background:var(--cta-light);border-color:var(--cta-light);box-shadow:0 0 22px color-mix(in srgb,var(--cta) 40%,transparent)}
 
 .wrap{position:relative;max-width:1080px;margin:0 auto;padding:0 28px}
 header{padding:78px 0 40px}
@@ -103,7 +101,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 @media (max-width:640px){
   nav{padding:14px 16px}
   nav .links{gap:16px}
-  nav .links .hide-sm{display:none}
   .wrap{padding:0 16px}
   header{padding:52px 0 26px}
   .glance{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:54px}
@@ -124,8 +121,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 <nav id="nav">
   <a class="brand" href="/stillness/"><img src="/stillness/img/icon-192.png" alt="">Stillness</a>
   <div class="links">
-    <a class="hide-sm" href="/stillness/guides/">Guides</a>
-    <a class="pill" href="https://play.google.com/store/apps/details?id=com.spiralstudio.stillness">Get the app</a>
+    <a href="/stillness/guides/">Guides</a>
   </div>
 </nav>
 
